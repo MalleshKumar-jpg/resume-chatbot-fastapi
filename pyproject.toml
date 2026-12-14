@@ -1,0 +1,26 @@
+[project]
+name = "day10"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "MalleshKumar-jpg", email = "kmkumar0112@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi>=0.168.0",
+    "groq>=1.7.0",
+    "pydantic>=2.14.4",
+    "pypdf>=7.3.1",
+    "python-docx>=1.2.0",
+    "python-dotenv>=1.2.4",
+    "sentence-transformers>=6.3.0",
+    "uvicorn>=0.57.0",
+]
+
+[project.scripts]
+day10 = "day10:main"
+
+[build-system]
+requires = ["uv_build>=0.12.11,<0.13.0"]
+build-backend = "uv_build"
