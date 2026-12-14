@@ -25,8 +25,8 @@ The resume is parsed once and cached, so each question costs one model call.
 Needs [uv](https://docs.astral.sh/uv/) and a Groq API key.
 
 ```bash
-git clone https://github.com/MalleshKumar-jpg/hireme-ai-resume-chatbot.git
-cd hireme-ai-resume-chatbot
+git clone https://github.com/MalleshKumar-jpg/resume-chatbot-fastapi.git
+cd resume-chatbot-fastapi
 echo "GROQ_API_KEY=your_key_here" > .env
 ```
 
