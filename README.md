@@ -4,6 +4,10 @@ Chat with a resume. Point it at a PDF, ask questions like an interviewer would, 
 
 Built while learning LLM app development.
 
+## Screenshots
+
+![Chat answering a question, with suggested follow-up questions](docs/demo.png)
+
 ## How it works
 
 1. `pypdf` pulls the text out of the resume PDF.
@@ -12,6 +16,44 @@ Built while learning LLM app development.
 4. After each answer, `/suggest` generates 3 follow-up questions from the last question and answer.
 
 The resume is parsed once and cached, so each question costs one model call.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    UI["Frontend<br/>index.html"] -- "POST /chat<br/>POST /suggest<br/>GET /" --> API["FastAPI backend<br/>main.py"]
+    API -- "read text" --> PDF[("my_resume.pdf")]
+    API -- "parse / answer / suggest" --> LLM["Groq API<br/>gpt-oss-120b"]
+    API -. "cached after first parse" .-> Cache[("Parsed Resume<br/>(Pydantic model)")]
+```
+
+## Request flow
+
+```mermaid
+sequenceDiagram
+    actor User
+    participant UI as Frontend
+    participant API as FastAPI
+    participant LLM as Groq LLM
+
+    User->>UI: Ask a question
+    UI->>API: POST /chat {question}
+    alt resume not parsed yet
+        API->>API: Read my_resume.pdf (pypdf)
+        API->>LLM: Parse resume into JSON (JSON mode)
+        LLM-->>API: Resume JSON
+        API->>API: Validate with Pydantic, cache it
+    end
+    API->>LLM: Question + parsed resume
+    LLM-->>API: Answer
+    API-->>UI: {answer}
+    UI->>User: Show answer (Markdown rendered)
+    UI->>API: POST /suggest {question, answer}
+    API->>LLM: Last question + answer
+    LLM-->>API: {"questions": [...]}
+    API-->>UI: {suggestions}
+    UI->>User: Show 3 follow-up questions
+```
 
 ## Stack
 
